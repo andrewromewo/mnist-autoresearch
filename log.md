@@ -16,3 +16,6 @@ Format: `| datetime | hypothesis / change | val_err | kept? | note |`
 | 2026-06-25T19:35:25+00:00 | switch to AdamW w/ weight_decay=1e-4 | 0.0450 | ❌ | reverted |
 | 2026-06-25T19:36:09+00:00 | increased Adam lr to 3e-3 | 0.0456 | ❌ | reverted |
 | 2026-06-25T19:37:07+00:00 | added random rotation ±10deg augmentation | 0.0444 | ✅ | kept |
+| 2026-06-25T19:37:52+00:00 | increased rotation range to ±15deg | 0.0442 | ✅ | kept |
+| 2026-06-25T19:38:38+00:00 | added translation (0.1) to RandomAffine | 0.0448 | ❌ | reverted |
+| 2026-06-25T19:39:23+00:00 | increased batch size to 256 | 0.0456 | ❌ | reverted |
