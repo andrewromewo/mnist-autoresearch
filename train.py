@@ -31,12 +31,14 @@ class CNN(nn.Module):
     def __init__(self):
         super().__init__()
         self.c1 = nn.Conv2d(1, 32, 3, padding=1)
+        self.bn1 = nn.BatchNorm2d(32)
         self.c2 = nn.Conv2d(32, 64, 3, padding=1)
+        self.bn2 = nn.BatchNorm2d(64)
         self.fc = nn.Linear(64 * 7 * 7, 10)
 
     def forward(self, x):
-        x = F.max_pool2d(F.relu(self.c1(x)), 2)   # 28 -> 14
-        x = F.max_pool2d(F.relu(self.c2(x)), 2)   # 14 -> 7
+        x = F.max_pool2d(F.relu(self.bn1(self.c1(x))), 2)   # 28 -> 14
+        x = F.max_pool2d(F.relu(self.bn2(self.c2(x))), 2)   # 14 -> 7
         return self.fc(x.flatten(1))
 # ========================================================================
 
