@@ -15,3 +15,4 @@ Format: `| datetime | hypothesis / change | val_err | kept? | note |`
 | 2026-06-25T19:34:41+00:00 | added Dropout (p=0.2) after first pool | 0.0466 | ❌ | reverted |
 | 2026-06-25T19:35:25+00:00 | switch to AdamW w/ weight_decay=1e-4 | 0.0450 | ❌ | reverted |
 | 2026-06-25T19:36:09+00:00 | increased Adam lr to 3e-3 | 0.0456 | ❌ | reverted |
+| 2026-06-25T19:37:07+00:00 | added random rotation ±10deg augmentation | 0.0444 | ✅ | kept |

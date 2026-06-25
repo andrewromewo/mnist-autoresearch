@@ -48,7 +48,7 @@ def main():
     train_labeled, val, _ = get_splits()          # note: test is intentionally ignored
     # add random rotation augmentation to training data only
     train_labeled.dataset.transform = transforms.Compose([
-        transforms.RandomAffine(degrees=10),
+        transforms.RandomAffine(degrees=15),
         transforms.ToTensor(),
     ])
     loader = torch.utils.data.DataLoader(train_labeled, batch_size=128, shuffle=True)
