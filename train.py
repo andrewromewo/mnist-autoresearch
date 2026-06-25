@@ -31,13 +31,13 @@ torch.manual_seed(SEED)
 class CNN(nn.Module):
     def __init__(self):
         super().__init__()
-        self.c1 = nn.Conv2d(1, 32, 3, padding=1)
-        self.bn1 = nn.BatchNorm2d(32)
-        self.c2 = nn.Conv2d(32, 64, 3, padding=1)
-        self.bn2 = nn.BatchNorm2d(64)
-        self.c3 = nn.Conv2d(64, 128, 3, padding=1)
-        self.bn3 = nn.BatchNorm2d(128)
-        self.fc = nn.Linear(128 * 3 * 3, 10)
+        self.c1 = nn.Conv2d(1, 64, 3, padding=1)
+        self.bn1 = nn.BatchNorm2d(64)
+        self.c2 = nn.Conv2d(64, 128, 3, padding=1)
+        self.bn2 = nn.BatchNorm2d(128)
+        self.c3 = nn.Conv2d(128, 256, 3, padding=1)
+        self.bn3 = nn.BatchNorm2d(256)
+        self.fc = nn.Linear(256 * 3 * 3, 10)
 
     def forward(self, x):
         x = F.max_pool2d(F.relu(self.bn1(self.c1(x))), 2)   # 28 -> 14
