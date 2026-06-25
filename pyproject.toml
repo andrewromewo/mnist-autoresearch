@@ -1,0 +1,32 @@
+[project]
+name = "mnist-autoresearch"
+version = "0.1.0"
+description = "Few-labels MNIST in the autoresearch harness (frozen eval + agent-editable train.py)"
+requires-python = ">=3.10"
+dependencies = [
+    "torch==2.9.1",
+    "torchvision>=0.24.0",
+    "numpy>=2.2.0",
+]
+
+# torch/torchvision are pulled from a CUDA wheel index below.
+#
+# DGX Spark (GB10) NOTE — VERIFY THIS before a long run:
+# This defaults to the cu128 index (matches Karpathy's autoresearch). The GB10
+# is sm_121 / CUDA 13 / ARM64. After `uv sync`, confirm the GPU is real and not
+# a silent CPU fallback:
+#
+#   uv run python -c "import torch; print(torch.__version__, torch.cuda.is_available(), torch.cuda.get_device_capability())"
+#   # want: 2.9.1 True (12, 1)
+#
+# If cuda.is_available() is False or the capability is wrong, switch the index
+# below to a CUDA-13 / SBSA (aarch64) build that includes sm_121 — i.e. the same
+# wheel channel your vLLM image uses — and re-run `uv sync`.
+[tool.uv.sources]
+torch = { index = "pytorch-cu128" }
+torchvision = { index = "pytorch-cu128" }
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
