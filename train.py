@@ -15,6 +15,7 @@ import json
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
+from torchvision import transforms
 
 from prepare import get_splits, evaluate
 
@@ -45,6 +46,11 @@ class CNN(nn.Module):
 
 def main():
     train_labeled, val, _ = get_splits()          # note: test is intentionally ignored
+    # add random rotation augmentation to training data only
+    train_labeled.dataset.transform = transforms.Compose([
+        transforms.RandomAffine(degrees=10),
+        transforms.ToTensor(),
+    ])
     loader = torch.utils.data.DataLoader(train_labeled, batch_size=128, shuffle=True)
 
     model = CNN().to(device)

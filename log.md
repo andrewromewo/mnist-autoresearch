@@ -11,3 +11,7 @@ Format: `| datetime | hypothesis / change | val_err | kept? | note |`
 | 2026-06-25 | **baseline** — 2-conv CNN, Adam lr=1e-3, bs=128, no aug | 0.0780 | — | verified on GB10, 5428 steps/30s. The number to beat. |
 
 | 2026-06-25T19:32:43+00:00 | increased CNN width (16→32,32→64) | 0.0692 | ✅ | kept |
+| 2026-06-25T19:33:40+00:00 | added BatchNorm after convs | 0.0448 | ✅ | kept |
+| 2026-06-25T19:34:41+00:00 | added Dropout (p=0.2) after first pool | 0.0466 | ❌ | reverted |
+| 2026-06-25T19:35:25+00:00 | switch to AdamW w/ weight_decay=1e-4 | 0.0450 | ❌ | reverted |
+| 2026-06-25T19:36:09+00:00 | increased Adam lr to 3e-3 | 0.0456 | ❌ | reverted |
