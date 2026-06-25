@@ -60,6 +60,7 @@ def main():
 
     # ========================= EDITABLE: optimizer =========================
     opt = torch.optim.Adam(model.parameters(), lr=1e-3)
+
     # =======================================================================
 
     start = time.time()
@@ -74,6 +75,7 @@ def main():
             loss = F.cross_entropy(model(x), y, label_smoothing=0.1)
             loss.backward()
             opt.step()
+
             steps += 1
 
     val_err = evaluate(model, val, device)

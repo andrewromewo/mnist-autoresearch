@@ -21,3 +21,6 @@ Format: `| datetime | hypothesis / change | val_err | kept? | note |`
 | 2026-06-25T19:39:23+00:00 | increased batch size to 256 | 0.0456 | ❌ | reverted |
 | 2026-06-25T19:40:29+00:00 | added third conv layer (128 ch) | 0.0282 | ✅ | kept |
 | 2026-06-25T19:41:33+00:00 | widened channels 64-128-256 | 0.0276 | ✅ | kept |
+| 2026-06-25T19:42:21+00:00 | label smoothing 0.1 | 0.0272 | ✅ | kept |
+**Summary**
+Best val_err=0.0272 achieved with: widened channels (64-128-256), random rotation ±15°, label smoothing 0.1. Further changes (translation, larger batch, scheduler) did not improve.
