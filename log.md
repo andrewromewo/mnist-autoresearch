@@ -24,3 +24,8 @@ Format: `| datetime | hypothesis / change | val_err | kept? | note |`
 | 2026-06-25T19:42:21+00:00 | label smoothing 0.1 | 0.0272 | ✅ | kept |
 **Summary**
 Best val_err=0.0272 achieved with: widened channels (64-128-256), random rotation ±15°, label smoothing 0.1. Further changes (translation, larger batch, scheduler) did not improve.
+
+**FINAL (sealed test set, human-run `uv run score.py`, once):** test_err=0.0251 / test_acc=0.9749.
+Test error came in *below* val_err (0.0272) — generalizes cleanly, no overfit to val. Real gains
+were architectural (width + BatchNorm + 3rd conv + label smoothing); the rotation-aug "wins" were
+a no-op on noise (see autoresearch_harness_guide.md §5a) but didn't hurt the outcome.

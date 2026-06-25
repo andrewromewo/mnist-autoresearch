@@ -65,8 +65,13 @@ That's how the agent reads its score each iteration. Don't break this format.
   - `log.md` — append-only experiment trail, seeded with the baseline row.
   - `opencode.json` (project) — model `vllm-local/openai/gpt-oss-120b`, full-auto
     (`edit: allow`, `bash: allow`, `webfetch: deny`), instructions → AGENTS.md + program.md.
-- ⏳ **Only remaining step to run free:** start the vLLM server (it was down) and
-  launch opencode. See §5.
+- ✅ **Loop run + sealed eval complete.** opencode + gpt-oss-120b ran ~12 iterations:
+  `val_err 0.078 → 0.0272` (best config: widened 3-conv BatchNorm net + label
+  smoothing). Human-run `uv run score.py` → **FINAL test_err=0.0251 / test_acc=0.9749**
+  (test < val ⇒ clean generalization). Caveat for the record: the two rotation-aug
+  "wins" were a silent no-op on noise (Subset.transform never hit the base dataset) —
+  the architectural changes did the real work. Full write-up + lessons in
+  `~/Documents/guides/autoresearch_harness_guide.md`.
 
 ### Next time, start by confirming the baseline works:
 ```bash
