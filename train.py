@@ -71,7 +71,7 @@ def main():
                 break
             x, y = x.to(device), y.to(device)
             opt.zero_grad()
-            loss = F.cross_entropy(model(x), y)
+            loss = F.cross_entropy(model(x), y, label_smoothing=0.1)
             loss.backward()
             opt.step()
             steps += 1
