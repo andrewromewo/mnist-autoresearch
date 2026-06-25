@@ -47,13 +47,26 @@ as upstream autoresearch, where the agent is just Claude/Codex looking at the di
 `RESULT val_err=... val_acc=... steps=...` and writes the same to `metrics.json`.
 That's how the agent reads its score each iteration. Don't break this format.
 
-## 4. Current state (as of this session)
+## 4. Current state (as of 2026-06-25)
 
 - ✅ All files scaffolded.
 - ✅ `uv sync` succeeded on the Spark (deps install, torch usable).
-- ⏳ **Not yet verified:** a baseline `uv run train.py` end-to-end run, and the
-  GPU-is-real check (that we're on CUDA/`sm_121`, not silent CPU fallback).
-- ⏳ **Not yet done:** wiring a local LLM agent (opencode) to actually drive the loop.
+- ✅ **GPU-is-real check passed.** `torch 2.9.1+cu128`, `cuda.is_available()=True`,
+  capability `(12,1)`. PyTorch warns it only supports up to `(12,0)` — **benign**:
+  a real matmul *and* the baseline conv run both execute on GPU (cu128 runs on the
+  GB10 via backward-compat/PTX). Not a silent CPU fallback.
+- ✅ **Baseline verified:** `uv run train.py` → `val_err=0.0780`, **5428 steps/30s**
+  (the step count confirms genuine GPU speed). This is the number the agent must beat.
+- ✅ **Autonomy harness wired (this session):**
+  - `git init` + baseline commit → real keep/revert (`git checkout -- train.py`).
+  - `prepare.py` / `score.py` `chmod 444` → frozen files physically un-writable
+    (verified: edits denied). Defense-in-depth on top of the program.md rule.
+  - `AGENTS.md` — operating procedure opencode auto-loads (loop, hard rules, log format).
+  - `log.md` — append-only experiment trail, seeded with the baseline row.
+  - `opencode.json` (project) — model `vllm-local/openai/gpt-oss-120b`, full-auto
+    (`edit: allow`, `bash: allow`, `webfetch: deny`), instructions → AGENTS.md + program.md.
+- ⏳ **Only remaining step to run free:** start the vLLM server (it was down) and
+  launch opencode. See §5.
 
 ### Next time, start by confirming the baseline works:
 ```bash
